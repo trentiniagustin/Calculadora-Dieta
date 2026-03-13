@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Calculadoras de Dieta, Peso y Macros</title>
+
+<meta name="description" content="Calculadora de IMC, macros, calorías, déficit y pérdida de peso. Herramientas gratuitas para dieta y nutrición.">
+
+<style>
+
+body{
+font-family:Arial, sans-serif;
+margin:0;
+background:#f4f6f8;
+color:#333;
+}
+
+header{
+background:#2b7cff;
+color:white;
+padding:30px;
+text-align:center;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.tool{
+background:white;
+padding:25px;
+margin-top:20px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+margin-top:0;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:8px;
+margin-bottom:10px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+background:#2b7cff;
+color:white;
+border:none;
+padding:12px;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#1f5ed6;
+}
+
+.result{
+margin-top:10px;
+font-weight:bold;
+font-size:18px;
+}
+
+footer{
+margin-top:40px;
+background:#222;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Calculadoras de Peso, Dieta y Macros</h1>
+<p>Herramientas gratuitas para mejorar tu nutrición</p>
+
+</header>
+
+<div class="container">
+
+<!-- IMC -->
+
+<div class="tool">
+
+<h2>Calculadora de IMC</h2>
+
+Peso (kg)
+
+<input id="peso">
+
+Altura (cm)
+
+<input id="altura">
+
+<button onclick="imc()">Calcular IMC</button>
+
+<div class="result" id="imcResult"></div>
+
+</div>
+
+
+<!-- CALORIAS -->
+
+<div class="tool">
+
+<h2>Calculadora de Calorías Diarias</h2>
+
+Edad
+
+<input id="edad">
+
+Sexo
+
+<select id="sexo">
+<option value="h">Hombre</option>
+<option value="m">Mujer</option>
+</select>
+
+Actividad
+
+<select id="actividad">
+<option value="1.2">Sedentario</option>
+<option value="1.375">Ligera</option>
+<option value="1.55">Moderada</option>
+<option value="1.725">Alta</option>
+</select>
+
+<button onclick="calorias()">Calcular</button>
+
+<div class="result" id="calResult"></div>
+
+</div>
+
+
+<!-- DEFICIT -->
+
+<div class="tool">
+
+<h2>Calculadora de Pérdida de Peso</h2>
+
+Déficit calórico diario
+
+<input id="deficit">
+
+Días
+
+<input id="dias">
+
+<button onclick="perdida()">Calcular</button>
+
+<div class="result" id="perdidaResult"></div>
+
+</div>
+
+
+<!-- MACROS -->
+
+<div class="tool">
+
+<h2>Calculadora de Macros</h2>
+
+Calorías diarias
+
+<input id="macroCal">
+
+Tipo de dieta
+
+<select id="dieta">
+
+<option value="balanceada">Balanceada</option>
+<option value="keto">Keto</option>
+<option value="proteina">Alta proteína</option>
+
+</select>
+
+<button onclick="macros()">Calcular</button>
+
+<div class="result" id="macroResult"></div>
+
+</div>
+
+
+<!-- PESO IDEAL -->
+
+<div class="tool">
+
+<h2>Estimación de Peso Ideal</h2>
+
+Altura (cm)
+
+<input id="alturaIdeal">
+
+<button onclick="pesoIdeal()">Calcular</button>
+
+<div class="result" id="idealResult"></div>
+
+</div>
+
+
+<!-- PROYECCION -->
+
+<div class="tool">
+
+<h2>Proyección de pérdida de peso</h2>
+
+Peso actual
+
+<input id="pesoActual">
+
+Déficit diario
+
+<input id="deficitSem">
+
+Semanas
+
+<input id="semanas">
+
+<button onclick="proyeccion()">Calcular</button>
+
+<div class="result" id="proResult"></div>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>Calculadoras de nutrición gratuitas</p>
+
+</footer>
+
+<script>
+
+function imc(){
+
+let peso = document.getElementById("peso").value
+let altura = document.getElementById("altura").value/100
+
+let imc = peso/(altura*altura)
+
+document.getElementById("imcResult").innerText =
+"Tu IMC es " + imc.toFixed(2)
+
+}
+
+
+function calorias(){
+
+let peso = document.getElementById("peso").value
+let altura = document.getElementById("altura").value
+let edad = document.getElementById("edad").value
+let sexo = document.getElementById("sexo").value
+let act = document.getElementById("actividad").value
+
+let bmr
+
+if(sexo==="h"){
+
+bmr = 10*peso + 6.25*altura - 5*edad + 5
+
+}else{
+
+bmr = 10*peso + 6.25*altura - 5*edad -161
+
+}
+
+let total = bmr*act
+
+document.getElementById("calResult").innerText =
+"Calorías diarias: " + Math.round(total)
+
+}
+
+
+function perdida(){
+
+let deficit = document.getElementById("deficit").value
+let dias = document.getElementById("dias").value
+
+let kg = (deficit*dias)/7700
+
+document.getElementById("perdidaResult").innerText =
+"Pérdida estimada: " + kg.toFixed(2) + " kg"
+
+}
+
+
+function macros(){
+
+let cal = document.getElementById("macroCal").value
+let tipo = document.getElementById("dieta").value
+
+let p,g,c
+
+if(tipo==="keto"){
+
+p=cal*0.25/4
+g=cal*0.70/9
+c=cal*0.05/4
+
+}
+
+else if(tipo==="proteina"){
+
+p=cal*0.40/4
+g=cal*0.30/9
+c=cal*0.30/4
+
+}
+
+else{
+
+p=cal*0.30/4
+g=cal*0.30/9
+c=cal*0.40/4
+
+}
+
+document.getElementById("macroResult").innerText =
+"Proteína: "+Math.round(p)+" g | Grasas: "+Math.round(g)+" g | Carbohidratos: "+Math.round(c)+" g"
+
+}
+
+
+function pesoIdeal(){
+
+let altura = document.getElementById("alturaIdeal").value
+
+let ideal = (altura-100)*0.9
+
+document.getElementById("idealResult").innerText =
+"Peso ideal aproximado: "+ideal.toFixed(1)+" kg"
+
+}
+
+
+function proyeccion(){
+
+let peso = document.getElementById("pesoActual").value
+let deficit = document.getElementById("deficitSem").value
+let semanas = document.getElementById("semanas").value
+
+let kg = (deficit*7*semanas)/7700
+
+let final = peso - kg
+
+document.getElementById("proResult").innerText =
+"Podrías pesar aprox "+final.toFixed(1)+" kg"
+
+}
+
+</script>
+
+</body>
+</html>
